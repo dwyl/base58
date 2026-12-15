@@ -12,25 +12,27 @@ permissions:
 jobs:
   build:
 
-    name: Build and test
+    name: Build and Test
     runs-on: ubuntu-latest
 
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7  # github.com/actions/checkout
     - name: Set up Elixir
-      uses: erlef/setup-beam@v1
+      uses: erlef/setup-beam@v1  # github.com/erlef/setup-beam
       with:
-        elixir-version: '1.14.2' # Define the elixir version [required]
-        otp-version: '25.1.2' # Define the OTP version [required]
-    - name: Restore dependencies cache
-      uses: actions/cache@v3
+        elixir-version: "1.18.4" # Define the elixir version [required]
+        otp-version: "28.0.1"    # Define the OTP version [required]
+    - name: Restore Dependency Cache
+      uses: actions/cache@v6     # github.com/actions/cache
       with:
         path: deps
         key: ${{ runner.os }}-mix-${{ hashFiles('**/mix.lock') }}
         restore-keys: ${{ runner.os }}-mix-
-    - name: Install dependencies
+    - name: Install Dependencies
       run: mix deps.get
-    - name: Run tests
+    - name: Compile
+      run: mix compile --warnings-as-errors
+    - name: Run Tests
       run: mix coveralls.json
-    - name: Upload coverage to Codecov
-      uses: codecov/codecov-action@v1
+    - name: Upload Coverage to Codecov
+      uses: codecov/codecov-action@v7 # github.com/codecov/codecov-action
